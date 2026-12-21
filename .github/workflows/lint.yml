@@ -5,6 +5,9 @@ name: Lint
 # passed, so the merge puts on main the same files that were linted.
 on:
   pull_request:
+  # A run that is started by hand can lint main itself, which no run on a
+  # pull request does.
+  workflow_dispatch:
 
 permissions:
   contents: read
