@@ -1,7 +1,8 @@
 name: Lint
 
-# There is no run on a push to main. Every change reaches main through a pull
-# request, whose run has already linted the change merged with main.
+# There is no run on a push to main. GitHub's rule for the main branch lets a
+# pull request merge only when it is up to date with main and this check has
+# passed, so the merge puts on main the same files that were linted.
 on:
   pull_request:
 
